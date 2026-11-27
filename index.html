@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente virtual de apoyo académico</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--ink:#14202E;--muted:#52627A;--navy:#0E2747;--blue:#1B6FA8;--cyan:#1FA3D0;--teal:#1C8C7F;--line:#D3DFEC;--soft:#E8F1F9;--on:#fff;--fd:'Space Grotesk',Arial,sans-serif;--fb:'Inter',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1522;--card:#122236;--ink:#E6EEF7;--muted:#9FB2C8;--navy:#07111D;--blue:#5BB0E6;--cyan:#4CC2EC;--teal:#4CC3B4;--line:#26405C;--soft:#17304A;--on:#06121F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb)}
+a{color:var(--blue)}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,var(--navy),#12406B);color:#fff;padding:2rem 0}
+.hero .w{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.logo{background:#fff;border-radius:14px;padding:8px 10px}
+.logo img{height:120px;display:block}
+.hero h1{font:700 clamp(1.8rem,5vw,3rem)/1.1 var(--fd);margin:.3rem 0 .8rem}
+.hero p{margin:.2rem 0;color:#D6E6F5}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#8FD6F2;font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600}
+nav a:hover{background:var(--soft)}
+section{padding:2.6rem 0;scroll-margin-top:3.6rem}
+section+section{border-top:1px solid var(--line)}
+h2{font:700 clamp(1.5rem,3.4vw,2rem) var(--fd);margin:0 0 .4rem}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 1.4rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;min-width:0}
+.card h3{font:700 1.05rem var(--fd);color:var(--blue);margin:0 0 .6rem}
+.card p{margin:.3rem 0}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.stat{flex:1 1 180px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.stat b{display:block;font:700 2rem/1.1 var(--fd);color:var(--blue)}
+.note{font-size:.86rem;color:var(--muted)}
+.q{background:var(--navy);color:#fff;border-radius:14px;padding:1.2rem 1.4rem;font:1.15rem/1.45 var(--fd);margin-top:1rem}
+.tl{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:.4rem 0}
+.row{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.row.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.node{border-radius:10px;padding:.7rem .8rem;font-size:.93rem;line-height:1.4}
+.e{background:var(--soft);border:1px solid var(--line)}
+.k{background:var(--card);border:1px solid var(--teal);margin-top:.5rem}
+.c{background:var(--blue);color:var(--on);font-weight:600;text-align:center;padding:1rem}
+.arrow{text-align:center;color:var(--cyan)}
+.grp b{font-family:var(--fd);color:var(--teal)}
+.obj{display:grid;gap:.6rem;margin:0;padding:0;list-style:none;counter-reset:o}
+.obj li{counter-increment:o;display:flex;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.obj li::before{content:counter(o);flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{font:600 .9rem var(--fb);padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.refs{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.ref h4{margin:.4rem 0;font:700 1rem/1.3 var(--fd)}
+.ref p{margin:.3rem 0;font-size:.92rem}
+.ap{color:var(--muted)}
+.ap b{color:var(--teal)}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--blue);color:var(--blue)}
+.cit{font-weight:600;font-size:.9rem;margin-left:.4rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.bars{display:grid;gap:.6rem}
+.bl{display:flex;justify-content:space-between;gap:.8rem;font-size:.9rem}
+.bl b{color:var(--blue)}
+.bt{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--blue)}
+.prod{margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.92rem}
+.prod b{color:var(--teal)}
+.bib{padding-left:1.4rem;display:grid;gap:.7rem;font-size:.92rem}
+.bib li{overflow-wrap:anywhere}
+.btn{display:inline-block;margin:.2rem .4rem .2rem 0;padding:.55rem 1rem;border-radius:999px;background:var(--blue);color:var(--on);text-decoration:none;font-weight:600;font-size:.92rem}
+footer{background:var(--navy);color:#C9DBEC;padding:1.6rem 0;font-size:.88rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="w">
+  <div class="logo"><img src="logo.png" alt="Escudo de UNINTEP, Institución Universitaria de Roldanillo"></div>
+  <div style="flex:1 1 320px">
+    <div class="eyebrow">Institución Universitaria de Roldanillo · Investigación formativa</div>
+    <h1>Asistente virtual de apoyo académico para estudiantes universitarios</h1>
+    <p>Esteban Guerrero López · Julio César Rodríguez Duque</p>
+    <p>Técnico Profesional en Soporte de Sistemas Informáticos y Redes · Segundo semestre</p>
+  </div>
+</div></header>
+
+<nav><div class="w">
+  <a href="#problema">Problema</a><a href="#arbol">Árbol del problema</a><a href="#objetivos">Objetivos</a><a href="#arte">Estado del arte</a><a href="#metodologia">Metodología</a><a href="#bitacora">Bitácora y encuesta</a><a href="#resultados">Resultados esperados</a><a href="#biblio">Bibliografía</a>
+</div></nav>
+
+<main>
+
+<section id="problema"><div class="w">
+  <h2>Problema de investigación</h2>
+  <p class="lead">Los estudiantes universitarios no cuentan con acompañamiento académico fuera del horario de clase.</p>
+  <div class="grid">
+    <div class="card"><h3>Qué pasa</h3><p>Las clases tienden a ser monótonas y poco interactivas, los estudiantes no tienen un medio para resolver dudas, les cuesta recuperar clases y contenidos perdidos y carecen de orientación para estudiar de manera autónoma. A esto se suman los problemas de conectividad y de acceso a la tecnología.</p></div>
+    <div class="card"><h3>Por qué importa</h3><p>La evidencia sugiere que los asistentes virtuales ofrecen retroalimentación inmediata, apoyo y personalización del aprendizaje (Chéquer y Cedillo, 2026), aunque se advierte sobre la dependencia excesiva y el debilitamiento del pensamiento crítico cuando se usan mal (Yusti, 2026).</p></div>
+    <div class="card"><h3>Cómo se resolvería</h3><p>Un asistente virtual que ofrezca actividades de refuerzo y resolución de dudas con información confiable, incluso la que aporte el profesor, y que guíe el estudio autónomo más allá del horario de clase.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>97,4 %</b>tiene dudas fuera del horario de clase en algún grado</div>
+    <div class="stat"><b>52,6 %</b>tiene dificultad para comprender los temas</div>
+    <div class="stat"><b>86,8 %</b>teme recibir información incorrecta de la IA</div>
+  </div>
+  <p class="note">Cifras de la encuesta propia aplicada en octubre de 2026 a 38 estudiantes universitarios.</p>
+  <div class="q"><div class="eyebrow">Pregunta de investigación</div>¿Cuáles serían los efectos de un asistente virtual de apoyo académico en el aprendizaje de los estudiantes universitarios, en aspectos como la resolución de dudas, la comprensión de los temas y el estudio autónomo?</div>
+</div></section>
+
+<section id="arbol"><div class="w">
+  <h2>Árbol del problema</h2>
+  <p class="lead">Efectos arriba, problema central en el medio y causas abajo, agrupadas en pedagógicas, tecnológicas y de uso inadecuado de la IA.</p>
+  <div class="tl">Efectos</div>
+  <div class="row">
+    <div class="node e">Desmotivación al estudiar</div>
+    <div class="node e">Menor interacción en las clases</div>
+    <div class="node e">Dificultad para comprender los temas</div>
+    <div class="node e">Trabajos acumulados, estrés y desorganización</div>
+    <div class="node e">Pérdida de tiempo buscando información confiable</div>
+  </div>
+  <div class="arrow">▲</div>
+  <div class="tl" style="text-align:center">Problema central</div>
+  <div class="node c">Falta de un asistente virtual que resuelva dudas y acompañe al universitario en su aprendizaje, fuera del horario de clase</div>
+  <div class="arrow">▲</div>
+  <div class="tl">Causas</div>
+  <div class="row c3">
+    <div class="grp"><b>Pedagógicas</b>
+      <div class="node k">Clases monótonas y poco interactivas</div>
+      <div class="node k">Falta de orientación para estudiar de forma autónoma</div>
+      <div class="node k">Dificultad para recuperar clases y contenidos perdidos</div>
+    </div>
+    <div class="grp"><b>Tecnológicas</b>
+      <div class="node k">No hay una herramienta disponible fuera del horario de clase</div>
+      <div class="node k">Problemas de conectividad y de acceso a la tecnología</div>
+    </div>
+    <div class="grp"><b>Uso inadecuado de la IA</b>
+      <div class="node k">Se usa sin guía para resolver trabajos</div>
+      <div class="node k">Dependencia que debilita el pensamiento crítico</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="objetivos"><div class="w">
+  <h2>Objetivos</h2>
+  <div class="card" style="margin-bottom:1rem"><h3>Objetivo general</h3><p>Diseñar un asistente virtual de apoyo académico que fortalezca el acompañamiento al aprendizaje de los estudiantes universitarios.</p></div>
+  <h3 style="font-family:var(--fd)">Objetivos específicos</h3>
+  <ol class="obj">
+    <li>Identificar las necesidades académicas que atendería el asistente virtual.</li>
+    <li>Diagnosticar, mediante una encuesta, qué tan viable es un asistente virtual para estudiantes universitarios.</li>
+    <li>Especificar los requisitos técnicos, funcionales y normativos del asistente virtual.</li>
+    <li>Plantear un modelo preliminar del asistente virtual a partir de las necesidades y los requisitos identificados.</li>
+  </ol>
+  <div class="grid" style="margin-top:1rem">
+    <div class="card"><h3>Hipótesis de investigación</h3><p>La implementación de un asistente virtual que brinde apoyo académico fortalecerá el aprendizaje de los estudiantes universitarios, al resolver sus dudas, reforzar los temas y orientar su estudio autónomo fuera del horario de clase.</p></div>
+    <div class="card"><h3>Hipótesis nula</h3><p>La implementación de un asistente virtual que brinde apoyo académico no fortalecerá el aprendizaje de los estudiantes universitarios, al resolver sus dudas, reforzar los temas y orientar su estudio autónomo fuera del horario de clase.</p></div>
+  </div>
+</div></section>
+
+<section id="arte"><div class="w">
+  <h2>Estado del arte</h2>
+  <p class="lead">Veinte referentes regionales, nacionales e internacionales, con su síntesis y su aporte a la propuesta.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="refs" id="refs"></div>
+</div></section>
+
+<section id="metodologia"><div class="w">
+  <h2>Metodología</h2>
+  <div class="grid">
+    <div class="card"><h3>Enfoque</h3><p>Mixto. Cualitativo, porque busca comprender cómo viven los estudiantes la falta de acompañamiento y qué esperan de un asistente virtual (observación, recolección de información y bitácora). Cuantitativo, mediante una encuesta que mide la frecuencia de las dificultades y la utilidad esperada.</p></div>
+    <div class="card"><h3>Tipo de investigación</h3>
+      <p><b>Exploratoria:</b> el tema está poco estudiado en el contexto de la institución; se apoya en fuentes secundarias.</p>
+      <p><b>Descriptiva:</b> describe cómo viven los estudiantes el acompañamiento académico y qué necesitan; usa la encuesta y la bitácora como fuentes primarias.</p></div>
+  </div>
+  <h3 style="font-family:var(--fd);margin-top:1.4rem">Fuentes primarias y secundarias</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Herramienta / fuente</th><th>Aplica</th><th>Evidencia generada</th><th>Enlace</th></tr></thead>
+    <tbody>
+      <tr><td>Encuesta</td><td>Sí</td><td>Resultados tabulados</td><td><a href="https://forms.gle/wzjogGULZZ3WbzhV8" target="_blank">Formulario de la encuesta</a></td></tr>
+      <tr><td>Guía de observación / bitácora</td><td>Sí</td><td>Registros de campo</td><td><a href="https://drive.google.com/drive/folders/1Lk5X_p2qPr81o_gCGq1UKTaOzzAQlHVn" target="_blank">Carpeta de la bitácora</a></td></tr>
+      <tr><td>Artículos científicos / revisión</td><td>Sí</td><td>Fichas bibliográficas</td><td><a href="https://drive.google.com/drive/folders/1Emznhh3GTF4VM4BOxOeupiLn7YrMExPI" target="_blank">Carpeta de fichas</a></td></tr>
+      <tr><td>Entrevista semiestructurada, focus group, libros, fotografías</td><td>No aplica</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="bitacora"><div class="w">
+  <h2>Bitácora y resultados de la encuesta</h2>
+  <p class="lead">Ficha 001: «Percepción y uso de la inteligencia artificial en estudiantes universitarios y necesidad de un asistente virtual académico de apoyo al proceso universitario». Encuesta en línea (Google Forms) compartida en octubre de 2026 entre estudiantes de diferentes instituciones, programas y semestres de la región; respondieron 38.</p>
+  <div class="stats">
+    <div class="stat"><b>38</b>respuestas</div>
+    <div class="stat"><b>68,4 %</b>usa IA varias veces a la semana o todos los días</div>
+    <div class="stat"><b>92,1 %</b>la considera útil o más</div>
+    <div class="stat"><b>57,9 %</b>sí le gustaría un asistente (34,2 % tal vez)</div>
+    <div class="stat"><b>81,6 %</b>estaría muy dispuesto a usarlo si fuera gratuito</div>
+  </div>
+  <div class="grid" id="charts"></div>
+  <div class="grid" style="margin-top:1rem">
+    <div class="card"><h3>Lo que concluimos</h3><p>Las funciones más pedidas son resolver dudas, comprender temas, repasar antes de evaluaciones y crear resúmenes y guías. La disponibilidad las 24 horas es importante o muy importante para el 94,7 %. La principal preocupación es la información incorrecta.</p></div>
+    <div class="card"><h3>Compromisos para el diseño</h3><p>Priorizar las funciones más solicitadas; reducir la información incorrecta citando fuentes y usando material de la universidad; incluir recordatorios de entregas e integración con Moodle; garantizar disponibilidad 24 horas; promover un uso crítico de la IA; y ampliar la muestra.</p></div>
+    <div class="card"><h3>Límite de la muestra</h3><p>El 65,8 % cursa primero o segundo semestre y la participación fue voluntaria, por lo que los resultados describen a este grupo y no se pueden generalizar a toda la población universitaria.</p></div>
+  </div>
+  <p style="margin-top:1rem">
+    <a class="btn" href="https://drive.google.com/drive/folders/1Lk5X_p2qPr81o_gCGq1UKTaOzzAQlHVn" target="_blank">Abrir la bitácora completa</a>
+    <a class="btn" href="https://forms.gle/wzjogGULZZ3WbzhV8" target="_blank">Ver la encuesta</a>
+  </p>
+</div></section>
+
+<section id="resultados"><div class="w">
+  <h2>Resultados esperados</h2>
+  <p class="lead">Productos que se obtendrían del proyecto y la forma de verificarlos.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Actividades de refuerzo</h3><p>Actividades de refuerzo interactivas, aplicables a distintos temas y áreas, para el estudio de los universitarios; orientadas por interactividad, variedad de tareas, retroalimentación inmediata y fomento de la autonomía.</p>
+      <div class="prod"><b>Producto:</b> documento con las actividades de refuerzo.<br><b>Verificación:</b> el documento y su anexo.</div></div>
+    <div class="card"><h3>2. Funciones del asistente</h3><p>Lista de funciones del asistente virtual para resolver dudas fuera del horario de clase, con información confiable, incluida la que aporte el profesor.</p>
+      <div class="prod"><b>Producto:</b> documento con la lista de funciones.<br><b>Verificación:</b> el documento, los resultados tabulados de la encuesta y los registros de la bitácora.</div></div>
+    <div class="card"><h3>3. Pautas de estudio autónomo</h3><p>Pautas de orientación para el estudio autónomo y el uso responsable de la IA que el asistente ofrecería a los estudiantes.</p>
+      <div class="prod"><b>Producto:</b> guía de orientación para el estudio autónomo.<br><b>Verificación:</b> la guía, los registros de la bitácora y las observaciones de la revisión con profesores y compañeros.</div></div>
+  </div>
+</div></section>
+
+<section id="biblio"><div class="w">
+  <h2>Bibliografía</h2>
+  <p class="lead">Normas APA, séptima edición.</p>
+  <ol class="bib" id="bib"></ol>
+</div></section>
+
+</main>
+
+<footer><div class="w">
+  <p><b>Nota sobre el uso de inteligencia artificial.</b> En la elaboración de este documento se usó Claude como herramienta de apoyo para: explicar la estructura del formato y cómo desarrollar cada punto, dar retroalimentación y sugerencias de redacción sobre los borradores del documento, proponer borradores de algunas secciones como la descripción del problema, la justificación, el estado del arte y los resultados esperados, organizar las referencias en norma APA 7.ª edición y corregir ortografía y puntuación.</p>
+  <p>Institución Universitaria de Roldanillo · Técnico Profesional en Soporte de Sistemas Informáticos y Redes.</p>
+</div></footer>
+
+<script>
+// ---------- DATOS (aquí se editan los contenidos) ----------
+// Estado del arte: [nivel, cita, título, síntesis, aporte]
+var REFS = [
+['Regional','Avendaño, 2024','Innovación tecnológica en docencia para la educación infantil','Presenta una plataforma digital asistente para apoyar a egresados de Licenciatura en Educación Infantil, tras identificar un uso limitado de herramientas tecnológicas y dificultades para atender a niños con autismo, déficit de atención y síndrome de Asperger.','Muestra que un asistente digital nace de una necesidad real de acompañamiento en la región, aunque aplicado a otro público.'],
+['Regional','Tovar, 2025','Análisis de la implementación de la inteligencia artificial en los emprendedores de la Universidad del Valle','Analiza el uso de IA en emprendimientos universitarios y encuentra que solo el 10 % la había implementado, pero el 80 % estaba dispuesto a adoptarla, con barreras como el desconocimiento técnico, los costos y el acceso limitado a recursos.','Respalda que hay disposición a usar IA en la universidad y que la falta de conocimiento y de recursos limita su aprovechamiento.'],
+['Regional','Gaón, 2024','Propuesta para la incorporación de la herramienta chatbot en la gestión de las comunicaciones en el sector cafetero del departamento del Cauca','Propone un chatbot para agilizar las comunicaciones y responder preguntas frecuentes, y plantea capacitación, soporte continuo y cuidado de la privacidad, aunque no reporta una implementación con usuarios.','Muestra el potencial de un chatbot para responder dudas y recuerda que debe pensarse en la privacidad y en probarlo con usuarios reales.'],
+['Regional','Torres Asprilla, 2025','Inteligencia artificial herramienta pedagógica en educación primaria en Chocó: revisión sistemática','Revisa 37 estudios sobre IA en la educación primaria del Chocó y concluye que se concentran en la personalización del aprendizaje, y que persisten brechas por la baja formación docente y la deficiente infraestructura digital.','Sustenta la causa de conectividad y acceso a la tecnología del árbol y la limitación que se reconoce en el proyecto.'],
+['Regional','Estrada, 2025','Inteligencia artificial generativa en la formación docente: desafíos y oportunidades','Diseña e implementa una ruta de formación en IA generativa para docentes de una institución de Cali y evidencia mejoras entre la medición inicial y la final, como un mayor uso de la IA para evaluar el progreso y más autonomía para usarla.','Apoya la idea de que la orientación en el uso de la IA fortalece la autonomía.'],
+['Regional','Yusti, 2026','Análisis de la influencia de la inteligencia artificial (IA) en los procesos de aprendizaje de los estudiantes de pregrado de la Facultad de Ciencias de la Administración de la Universidad del Valle','Encuentra que todos los estudiantes usan IA, sobre todo ChatGPT, y que casi la mitad la usa para comprender contenidos y corregir errores, aunque el 39 % considera que debilitó parcialmente su capacidad de pensar.','Respalda la idea de que los estudiantes ya recurren a la IA y necesitan orientación para usarla bien.'],
+['Regional','Tramallino y Zeni, 2024','Avances y discusiones sobre el uso de inteligencia artificial (IA) en educación','Hace un recorrido por artículos científicos y concluye que, tras la aparición de ChatGPT, el sector educativo debatió entre prohibir la IA e integrarla, y que es urgente alfabetizar digitalmente en IA con pensamiento crítico y marco ético.','Respalda que el asistente debe ser guiado y responsable, no un reemplazo del pensamiento del estudiante.'],
+['Nacional','Torres Molina y Blanco Pérez, s. f.','Arquitectura de prompts académicos para el uso de inteligencias artificiales (AI) en Areandina: desafíos, experiencias y obstáculos','Propone una forma de estructurar las instrucciones a los chatbots y encuentra que las instrucciones bien formuladas permiten obtener información más específica y relevante, aunque identifica retos de diseño y uso.','Muestra que el acompañamiento con IA depende de cómo se le pregunta, lo que sustenta la necesidad de orientar al estudiante.'],
+['Nacional','Echeverri y Manjarrés-Betancur, 2020','Asistente virtual académico utilizando tecnologías cognitivas de procesamiento de lenguaje natural','Implementa un prototipo de asistente virtual para el ámbito académico con procesamiento del lenguaje natural.','Es un antecedente directo de un asistente académico y confirma que es técnicamente posible construirlo.'],
+['Nacional','Giraldo y Muñoz, 2025','Educación virtual en la era de la inteligencia artificial','Analiza las oportunidades y desafíos de la IA en la educación virtual en Colombia, y explica que el procesamiento del lenguaje natural permite asistentes capaces de responder preguntas y dar retroalimentación, aunque advierte riesgos de privacidad y desigualdad digital.','Sustenta la función del asistente (responder dudas y retroalimentar) y las limitaciones que se deben reconocer.'],
+['Nacional','Herazo et al., 2024','Asistentes virtuales y ChatGPT como herramienta personal y empresarial en Colombia','Mediante una encuesta, encuentra que más del 90 % de los participantes estaría dispuesto a usar asistentes virtuales, aunque parte desconoce estas herramientas.','Muestra que hay aceptación de los asistentes virtuales en Colombia, lo que apoya que la propuesta sea viable.'],
+['Nacional','Martínez-Zárate et al., 2026','IUD GPT, un asistente virtual con IA generativa: caso Institución de Educación Superior Colombiana','Describe el diseño e implementación de un asistente virtual para el programa de Desarrollo de Software, con opiniones positivas sobre su utilidad y facilidad de uso, y con sugerencias de mejora e inquietudes sobre su uso en exámenes.','Es un caso colombiano muy parecido a la propuesta y muestra qué mejoras tener en cuenta.'],
+['Nacional','Boude-Figueredo y Meza-Jaque, 2026','Percepciones docentes sobre la integración de la inteligencia artificial generativa en la educación superior','Recoge la opinión de 115 profesores de 12 universidades de Colombia, que ven ventajas como el ahorro de tiempo y el acceso rápido a recursos, pero temen la dependencia y la pérdida del pensamiento crítico.','Ofrece la mirada de los docentes, que son beneficiarios indirectos del proyecto.'],
+['Nacional','Losada et al., 2025','Percepción docente sobre el uso de inteligencia artificial en instituciones educativas de Manizales','Encuentra que el 93,75 % de los docentes usa herramientas de IA, sobre todo ChatGPT, y que, aunque la mayoría la considera útil, el 77,5 % teme una dependencia excesiva.','Confirma que el uso de IA en la educación ya es amplio y que debe acompañarse de orientación.'],
+['Internacional','Puga et al., 2025','El uso de chatbots y asistentes virtuales en la educación: revisión de su impacto en la enseñanza y la evaluación del aprendizaje','Realiza una revisión sistemática y concluye que los chatbots pueden favorecer el aprendizaje personalizado y el apoyo continuo, aunque presentan desafíos técnicos y éticos.','Respalda el «apoyo continuo» que busca el asistente y los límites que se deben considerar.'],
+['Internacional','Crespo y Benavides, 2024','Beneficios y desafíos de los asistentes virtuales en el aprendizaje','Analiza beneficios y desafíos de los asistentes virtuales y concluye que pueden mejorar el apoyo educativo si se usan de manera responsable, aunque plantean riesgos de dependencia y plagio.','Sustenta que el asistente debe ayudar a pensar y no pensar por el estudiante.'],
+['Internacional','Chéquer y Cedillo, 2026','Inteligencia artificial aplicada en la educación: estudio del impacto de los chatbots inteligentes como asistentes pedagógicos en la educación superior','Revisa evidencia sobre cómo los chatbots influyen en el desempeño, el aprendizaje autónomo y el acompañamiento, y destaca la retroalimentación inmediata y la resolución de problemas, con retos técnicos y éticos.','Relaciona directamente chatbots, acompañamiento y aprendizaje autónomo, que son los ejes del problema.'],
+['Internacional','Rubio et al., 2022','Proyecto UBOT: asistente virtual para entornos virtuales de aprendizaje','Presenta un asistente virtual integrable a entornos de aprendizaje, cuya prueba piloto reportó resultados exitosos y potencial para mejorar la interacción.','Es un ejemplo de asistente virtual aplicado en una universidad que funcionó en su prueba piloto.'],
+['Internacional','Moreno et al., 2025','Chatbots educativos y asistentes virtuales para el aprendizaje personalizado en educación superior','Evalúa el impacto de los chatbots en el apoyo pedagógico, donde el 85 % reportó alta satisfacción, con la necesidad de mejorar las respuestas a preguntas complejas y capacitar a los docentes.','Aporta evidencia de satisfacción de estudiantes y muestra mejoras que se pueden considerar para la propuesta.'],
+['Internacional','Carreto et al., s. f.','Percepciones y usos de la inteligencia artificial en estudiantes de la Licenciatura en Acupuntura Humana Rehabilitatoria de la UNEVT','Encuentra que el 72 % de los estudiantes valoró positivamente la IA como asistente virtual de aprendizaje, con preocupaciones sobre plagio y ciberseguridad y la necesidad de orientación ética.','Muestra que los estudiantes ya ven la IA como apoyo al aprendizaje y piden orientación.']
+];
+
+// Gráficos de la encuesta: [título, [[etiqueta, porcentaje], ...]]
+var CHARTS = [
+['Con qué frecuencia usan IA',[['Varias veces a la semana',52.6],['Todos los días',15.8],['Rara vez',28.9],['Nunca',2.6]]],
+['Para qué la usan',[['Comprender temas',68.4],['Resolver dudas',68.4],['Estudiar para exámenes',63.2],['Investigar y buscar información',60.5],['Preparar exposiciones',52.6],['Resolver talleres o tareas',34.2]]],
+['Qué hacen cuando no entienden un tema',[['Preguntan a compañeros',86.8],['Buscan videos o investigan en internet',63.2],['Usan IA',55.3],['Consultan a profesores',21.1],['Esperan a la siguiente clase',13.2]]],
+['Dificultades académicas más frecuentes',[['Comprender temas explicados en clase',52.6],['Recibir retroalimentación oportuna',39.5],['Recuperar contenidos de clases perdidas',36.8],['Resolver ejercicios',34.2],['Organizar tareas, fechas y evaluaciones',23.7]]],
+['Funciones que desean en el asistente',[['Resolver dudas sobre actividades',73.7],['Comprender temas vistos en clase',71.1],['Repasar antes de evaluaciones',68.4],['Crear resúmenes y guías',65.8],['Organizar tareas y entregas',52.6],['Recomendar materiales',52.6],['Orientar sobre trámites',39.5]]],
+['Preocupaciones frente al asistente',[['Información incorrecta',86.8],['Dependencia que reduzca el aprendizaje',42.1],['Que no comprenda las preguntas',28.9],['Ninguna importante',10.5]]]
+];
+
+// Bibliografía APA 7: [referencia, enlace]
+var BIB = [
+['Avendaño, L. (2024). Innovación tecnológica en docencia para la educación infantil. Boletín Investigativo USC, 7(6), 4–5.','https://revistas.usc.edu.co/index.php/BoletinInvestigativoUSC/es/article/view/388/307'],
+['Boude-Figueredo, O. R., y Meza-Jaque, J. (2026). Percepciones docentes sobre la integración de la inteligencia artificial generativa en la educación superior. Formación Universitaria, 19(3), 213–222.','https://www.scielo.cl/pdf/formuniv/v19n3/0718-5006-formuniv-19-03-213.pdf'],
+['Carreto, F., Jiménez, L., Gutiérrez, Y. M., y García, D. (s. f.). Percepciones y usos de la inteligencia artificial en estudiantes de la Licenciatura en Acupuntura Humana Rehabilitatoria de la UNEVT. Diagnóstico para el diseño de estrategias educativas emergentes. En El uso de la inteligencia artificial generativa (IAG) en los estudiantes de nivel superior: Diagnóstico participativo para el diseño de estrategias educativas emergentes (cap. 8). Editorial Comunicación Científica.','https://comunicacion-cientifica.com/doi/cc379/379-08.pdf'],
+['Chéquer, D., y Cedillo, J. M. (2026). Inteligencia artificial aplicada en la educación: Estudio del impacto de los chatbots inteligentes como asistentes pedagógicos en la educación superior. Ciencia Latina Revista Científica Multidisciplinar, 10(2).','https://ciencialatina.org/index.php/cienciala/article/download/23193/33005/'],
+['Crespo, J. P., y Benavides, J. (2024). Beneficios y desafíos de los asistentes virtuales en el aprendizaje. Revista LATAM, 5(2).','https://doi.org/10.56712/latam.v5i2.1909'],
+['Echeverri, M. M., y Manjarrés-Betancur, R. (2020). Asistente virtual académico utilizando tecnologías cognitivas de procesamiento de lenguaje natural. Revista Politécnica, 16(31), 85–96.','https://www.redalyc.org/journal/6078/607863449007/607863449007.pdf'],
+['Estrada, F. J. (2025). Inteligencia artificial generativa en la formación docente: Desafíos y oportunidades [Trabajo de grado de maestría, Universidad Icesi].','https://repository.icesi.edu.co/server/api/core/bitstreams/ab5d2882-921c-4cc4-b754-a9a8064ea075/content'],
+['Gaón, V. (2024). Propuesta para la incorporación de la herramienta chatbot en la gestión de las comunicaciones en el sector cafetero del departamento del Cauca [Monografía de especialización, Corporación Universitaria Minuto de Dios].','https://repository.uniminuto.edu/server/api/core/bitstreams/7051e76d-5907-4843-a6ae-972a8e7e6377/content'],
+['Giraldo, J. C., y Muñoz, I. C. (2025). Educación virtual en la era de la inteligencia artificial. Acta Scientiæ Informaticæ, 9(1).','https://revistas.unicordoba.edu.co/cb7b2d1f-1141-4145-b3c6-e1b2138e9465'],
+['Herazo, C. A., Castillo, B., Domínguez, M., y Cabrales, Y. (2024, 2 de septiembre). Asistentes virtuales y ChatGPT como herramienta personal y empresarial en Colombia. Revista EconData.','https://revistaecondata.environmenttechnologyfoundation.org/index.php/econdata/article/view/6/7'],
+['Losada, J. D., Giraldo, H. A., y Marín, D. F. (2025). Percepción docente sobre el uso de inteligencia artificial en instituciones educativas de Manizales. REDHECS: Revista Electrónica de Humanidades, Educación y Comunicación Social, 33(27), 181–200.','https://ojs.urbe.edu/index.php/redhecs/es/article/download/3791/5948'],
+['Martínez-Zárate, J. C., Salleg, B., y Cruz, J. J. (2026). IUD GPT, un asistente virtual con IA generativa: Caso Institución de Educación Superior Colombiana. Educ@ción en Contexto, 12(23), 125–144.','https://educacionencontexto.net/journal/index.php/una/article/view/309/545'],
+['Moreno, C. E., Quintanchala, M. C., Cadena, D. A., Taimal, Y. I., y Mendoza, T. S. (2025). Chatbots educativos y asistentes virtuales para el aprendizaje personalizado en educación superior. Revista Científica y Académica, 5(4).','https://estudiosyperspectivas.org/index.php/EstudiosyPerspectivas/article/download/1562/2722/7815'],
+['Munday, P. (2016). The case for using Duolingo as part of the language classroom experience. RIED: Revista Iberoamericana de Educación a Distancia, 19(1), 83–101.','https://doi.org/10.5944/ried.19.1.14581'],
+['Puga, D. H., González, J. D., Rosero, R. R., Sagbay, L. E., y Ávila, M. P. (2025). El uso de chatbots y asistentes virtuales en la educación: Revisión de su impacto en la enseñanza y la evaluación del aprendizaje. Neosapiencia, 3(1), 153–164.','https://neosapiencia.com/index.php/neosapiencia/article/download/29/59/121'],
+['Rubio, J. M., Neira-Peña, T., Molina, D., y Vidal-Silva, C. (2022). Proyecto UBOT: Asistente virtual para entornos virtuales de aprendizaje. Información Tecnológica, 33(4), 85–92.','https://www.scielo.cl/pdf/infotec/v33n4/0718-0764-infotec-33-04-85.pdf'],
+['Torres Asprilla, A. A. (2025). Inteligencia artificial herramienta pedagógica en educación primaria en Chocó: Revisión sistemática. Revista Científica de Salud y Desarrollo Humano, 6(2), 577–601.','https://pdfs.semanticscholar.org/7d45/8a25087898dea6ae1265560fcf2af83dc2b8.pdf'],
+['Torres Molina, K., y Blanco Pérez, I. (s. f.). Arquitectura de prompts académicos para el uso de inteligencias artificiales (AI) en Areandina: Desafíos, experiencias y obstáculos. Revista Investigaciones Andina, 25(46).','https://revia.areandina.edu.co/index.php/IA/article/download/2258/2449'],
+['Tovar, J. (2025). Análisis de la implementación de la inteligencia artificial en los emprendedores de la Universidad del Valle [Trabajo de grado de maestría, Universidad Santo Tomás].','https://repository.usta.edu.co/server/api/core/bitstreams/72fe97be-c492-4178-acb2-7d99c1e518cd/content'],
+['Tramallino, C. P., y Zeni, A. M. (2024). Avances y discusiones sobre el uso de inteligencia artificial (IA) en educación. Educación, 33(64), 29–54.','https://dialnet.unirioja.es/descarga/articulo/9611143.pdf'],
+['Yusti, J. O. (2026). Análisis de la influencia de la inteligencia artificial (IA) en los procesos de aprendizaje de los estudiantes de pregrado de la Facultad de Ciencias de la Administración de la Universidad del Valle, Sede San Fernando Cali [Tesis de maestría, Universidad Santo Tomás].','https://repository.usta.edu.co/server/api/core/bitstreams/9f13050a-5ca4-491d-8da0-bbc21f0462fe/content']
+];
+
+// ---------- CÓDIGO (no hace falta tocarlo) ----------
+var refsBox = document.getElementById('refs');
+refsBox.innerHTML = REFS.map(function (r) {
+  return '<article class="card ref" data-n="' + r[0] + '"><span class="tag">' + r[0] + '</span><span class="cit">(' + r[1] + ')</span>' +
+    '<h4>' + r[2] + '</h4><p>' + r[3] + '</p><p class="ap"><b>Aporte.</b> ' + r[4] + '</p></article>';
+}).join('');
+
+var levels = ['Todos', 'Regional', 'Nacional', 'Internacional'];
+var tabs = document.getElementById('tabs');
+tabs.innerHTML = levels.map(function (n, i) {
+  var c = n === 'Todos' ? REFS.length : REFS.filter(function (r) { return r[0] === n; }).length;
+  return '<button type="button" data-n="' + n + '"' + (i === 0 ? ' class="on"' : '') + '>' + n + ' (' + c + ')</button>';
+}).join('');
+tabs.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  var n = b.getAttribute('data-n');
+  tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  refsBox.querySelectorAll('.ref').forEach(function (a) {
+    a.classList.toggle('hide', n !== 'Todos' && a.getAttribute('data-n') !== n);
+  });
+});
+
+document.getElementById('charts').innerHTML = CHARTS.map(function (c) {
+  return '<article class="card"><h3>' + c[0] + '</h3><div class="bars">' + c[1].map(function (b) {
+    return '<div><div class="bl"><span>' + b[0] + '</span><b>' + String(b[1]).replace('.', ',') + ' %</b></div>' +
+      '<div class="bt"><i style="width:' + b[1] + '%"></i></div></div>';
+  }).join('') + '</div></article>';
+}).join('');
+
+document.getElementById('bib').innerHTML = BIB.map(function (b) {
+  return '<li>' + b[0] + ' <a href="' + b[1] + '" target="_blank">' + b[1] + '</a></li>';
+}).join('');
+</script>
+</body>
+</html>
